@@ -37,6 +37,7 @@ STAGES = {
         "train.py fault_frequencies --fault-features relative --models mean rule ridge forest",
         "compare.py relative fault_frequencies",
         "choose.py forest relative fault_frequencies",
+        "fault_levels.py",
         "importance.py"],
     "tuning": [
         "train.py tuned --models mean rule ridge",

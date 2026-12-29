@@ -105,6 +105,20 @@ The runs from `piecewise` to `history` use the same target and can be compared w
 and `second_target` each use another target, so their numbers can only be compared within the row. The
 results of the CNN can differ slightly on other hardware.
 
+All figures of merit of the final models (run `tuned`):
+
+| | Mean | Rule | Ridge | Random Forest | CNN |
+|---|---|---|---|---|---|
+| RMSE | 0.304 | 0.156 | 0.123 | **0.104** | 0.119 |
+| Skill [%] | 0 | 49 | 60 | **66** | 61 |
+| MAE | 0.255 | 0.087 | 0.083 | **0.061** | 0.070 |
+| R² | -0.09 | 0.68 | 0.79 | **0.84** | 0.78 |
+| PHM 2012 score (1 = perfect) | 0.40 | 0.73 | 0.69 | **0.74** | 0.73 |
+| Late predictions [%] | 64 | 33 | 25 | **20** | 24 |
+
+The cautious predictions of improvement 6 halve the late predictions of the Random Forest, from 20.4 %
+to 10.1 %. In return, the RMSE rises from 0.104 to 0.132, and more predictions are too early.
+
 The split by bearing matters: if the recordings are split at random instead, the Random Forest of the
 run `first` seems to reach 0.054 instead of 0.265, because it has already seen other recordings of the
 same bearings.
@@ -128,6 +142,7 @@ defined.
 | `src/train.py` | trains and tests the models of one run |
 | `src/compare.py` | difference between two runs with 95 % intervals |
 | `src/choose.py` | choice between runs on the validation bearings |
+| `src/fault_levels.py` | whether the fault-frequency features react to wear |
 | `src/importance.py`, `src/bands.py` | which features and frequency bands the Random Forest uses |
 | `src/random_split.py` | what happens if the recordings are split at random |
 | `src/tune.py` | improvement 4 |

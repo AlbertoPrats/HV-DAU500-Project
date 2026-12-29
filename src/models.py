@@ -74,7 +74,7 @@ def feature_matrix(data, options):
     """Inputs of ridge regression and the Random Forest, one row per recording."""
     x = data[base_features(data)].copy()
     for c in x:
-        if c.split("_")[-1] in LONG_TAILED:             # helps ridge regression, no effect on trees
+        if c.split("_")[-1] in LONG_TAILED:             # log scale for features with long tails
             x[c] = np.log(x[c] + (3 if c.endswith("kurtosis") else 0))
     parts = [with_inputs(x.to_numpy(), data.bearing, options.inputs)]
     if options.fault_features != "none":
