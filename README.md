@@ -142,7 +142,7 @@ defined.
 | `src/train.py` | trains and tests the models of one run |
 | `src/compare.py` | difference between two runs with 95 % intervals |
 | `src/choose.py` | choice between runs on the validation bearings |
-| `src/fault_levels.py` | whether the fault-frequency features react to wear |
+| `src/fault_levels.py` | whether the fault-frequency features and the band energies react to wear |
 | `src/importance.py`, `src/bands.py` | which features and frequency bands the Random Forest uses |
 | `src/random_split.py` | what happens if the recordings are split at random |
 | `src/tune.py` | improvement 4 |
