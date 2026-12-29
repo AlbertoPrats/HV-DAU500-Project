@@ -82,6 +82,7 @@ Tables are printed and saved in `results/`, figures in `figures/` (PDF and PNG).
 | 4. Tuning and regularisation, **final models** | `tuned` |
 | 5. History of the previous recordings | `history` |
 | 6. Cautious predictions with a quantile forest | `cautious` |
+| Check: recordings split at random instead of by bearing | `random_split` |
 | Check: a second definition of the start of wear | `second_target` |
 
 ## 5. Results
@@ -104,6 +105,10 @@ The runs from `piecewise` to `history` use the same target and can be compared w
 and `second_target` each use another target, so their numbers can only be compared within the row. The
 results of the CNN can differ slightly on other hardware.
 
+The split by bearing matters: if the recordings are split at random instead, the Random Forest of the
+run `first` seems to reach 0.054 instead of 0.265, because it has already seen other recordings of the
+same bearings.
+
 With the target of the final models, the Random Forest is best. With the second definition of wear,
 no model is clearly better than the others, so the ranking depends on how the start of wear is
 defined.
@@ -124,6 +129,7 @@ defined.
 | `src/compare.py` | difference between two runs with 95 % intervals |
 | `src/choose.py` | choice between runs on the validation bearings |
 | `src/importance.py`, `src/bands.py` | which features and frequency bands the Random Forest uses |
+| `src/random_split.py` | what happens if the recordings are split at random |
 | `src/tune.py` | improvement 4 |
 | `src/history.py` | improvement 5 |
 | `src/cautious.py` | improvement 6 |

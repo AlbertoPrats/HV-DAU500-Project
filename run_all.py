@@ -5,7 +5,7 @@
 
 Stages, in this order:
     data          features and spectra of all recordings, figures of the data analysis
-    first         first models: linear target, inputs as measured
+    first         first models: linear target, inputs as measured; why the data is split by bearing
     improvements  target that follows the wear, own healthy start, fault frequencies
     tuning        search for better settings (the longest stage)
     history       models that also see the previous recordings
@@ -18,7 +18,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 STAGES = {
     "data": ["prepare_data.py", "make_plots.py"],
-    "first": ["train.py first --target linear --inputs absolute", "plot_results.py first"],
+    "first": [
+        "train.py first --target linear --inputs absolute",
+        "plot_results.py first",
+        "random_split.py"],
     "improvements": [
         "train.py piecewise --inputs absolute",
         "compare.py first piecewise",
