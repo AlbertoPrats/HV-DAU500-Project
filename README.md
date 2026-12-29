@@ -47,7 +47,8 @@ the first models.
 python run_all.py data first
 ```
 
-**Everything** (roughly 1 to 2 hours on a computer with 16 cores), mostly for the tuning of the CNN:
+**Everything** (about 1 hour on a laptop with 16 cores and an NVIDIA RTX 5060, longer on slower
+computers), mostly for the tuning of the CNN:
 
 ```bash
 python run_all.py
@@ -83,9 +84,11 @@ Tables are printed and saved in `results/`, figures in `figures/` (PDF and PNG).
 | 6. Cautious predictions with a quantile forest | `cautious` |
 | Check: a second definition of the start of wear | `second_target` |
 
-## 5. Expected results
+## 5. Results
 
-RMSE on bearings never seen in training (mean of 3 seeds, lower is better):
+These numbers come from one complete run of `python run_all.py` with the code in this repository, on
+the laptop named above. The table shows the RMSE on bearings never seen in training (mean of 3 seeds,
+lower is better, best model of each run in bold):
 
 | Run | Mean | Rule | Ridge | Random Forest | CNN |
 |---|---|---|---|---|---|
@@ -97,8 +100,9 @@ RMSE on bearings never seen in training (mean of 3 seeds, lower is better):
 | `history` | 0.304 | 0.156 | 0.123 | **0.109** | 0.126 |
 | `second_target` | 0.334 | 0.209 | **0.198** | 0.205 | 0.202 |
 
-The first row uses another target than the others, and so does the last one, so only compare numbers
-within a row. The results of the CNN can differ slightly on other hardware.
+The runs from `piecewise` to `history` use the same target and can be compared with each other. `first`
+and `second_target` each use another target, so their numbers can only be compared within the row. The
+results of the CNN can differ slightly on other hardware.
 
 With the target of the final models, the Random Forest is best. With the second definition of wear,
 no model is clearly better than the others, so the ranking depends on how the start of wear is
