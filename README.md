@@ -40,8 +40,8 @@ that folder instead: `export BEARING_RAW=/path/to/data` (Windows: `set BEARING_R
 
 ## 3. Run
 
-**Quick check** (about 3 minutes): prepare the data, draw the figures of the data analysis, and train and test
-the first models.
+**Quick check** (about 3 minutes): prepare the data, draw the figures of the data analysis, and train
+and test the first models.
 
 ```bash
 python run_all.py data first
@@ -96,7 +96,7 @@ lower is better, best model of each run in bold):
 | `first` | 0.291 | **0.243** | 0.257 | 0.265 | 0.259 |
 | `piecewise` | 0.304 | 0.156 | **0.136** | 0.154 | 0.140 |
 | `relative` | 0.304 | 0.156 | 0.123 | **0.111** | 0.126 |
-| `fault_frequencies` | 0.304 | 0.156 | 0.121 | **0.110** | – |
+| `fault_frequencies` | 0.304 | 0.156 | 0.121 | **0.110** | - |
 | `tuned` (final models) | 0.304 | 0.156 | 0.123 | **0.104** | 0.119 |
 | `history` | 0.304 | 0.156 | 0.123 | **0.109** | 0.126 |
 | `second_target` | 0.334 | 0.209 | **0.198** | 0.205 | 0.202 |
@@ -124,8 +124,8 @@ run `first` seems to reach 0.054 instead of 0.265, because it has already seen o
 same bearings.
 
 With the target of the final models, the Random Forest is best. With the second definition of wear,
-no model is clearly better than the others, so the ranking depends on how the start of wear is
-defined.
+the Random Forest, the CNN, ridge regression and the rule cannot be told apart, so the ranking depends
+on how the start of wear is defined.
 
 ## 6. Files
 
@@ -133,7 +133,7 @@ defined.
 |---|---|
 | `run_all.py` | runs all stages in order |
 | `src/config.py` | facts about the dataset, folders |
-| `src/features.py` | one recording → 42 features and the spectrum |
+| `src/features.py` | turns one recording into 42 features and the spectrum |
 | `src/prepare_data.py` | does this for all recordings and checks them |
 | `src/make_plots.py` | figures of the data analysis |
 | `src/evaluation.py` | folds, start of wear, target, figures of merit, intervals |
