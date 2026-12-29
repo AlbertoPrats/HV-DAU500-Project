@@ -29,6 +29,8 @@ STAGES = {
         "train.py both --inputs both",
         "compare.py piecewise relative",
         "compare.py relative both",
+        "choose.py forest piecewise relative both",
+        "choose.py cnn piecewise relative both",
         "train.py fault_frequencies --fault-features relative --models mean rule ridge forest",
         "compare.py relative fault_frequencies",
         "choose.py forest relative fault_frequencies",
